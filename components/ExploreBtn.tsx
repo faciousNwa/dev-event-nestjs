@@ -1,4 +1,6 @@
 "use client";
+import posthog from "posthog-js";
+
 const ExploreBtn = () => {
   return (
     <div className="mt-7 flex justify-center">
@@ -6,7 +8,10 @@ const ExploreBtn = () => {
         type="button"
         id="explore-btn"
         className="mt-7 mx auto"
-        onClick={() => console.log("click")}
+        onClick={() => {
+          console.log("click");
+          posthog.capture("explore_events_clicked");
+        }}
       >
         <a href="#events"> Explore Events </a>
         <img
