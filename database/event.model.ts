@@ -54,6 +54,13 @@ eventSchema.pre("save" as const, async function (this: IEvent, _opts: SaveOption
       .replace(/[^\w\s-]/g, "") // remove special characters
       .replace(/[\s_-]+/g, "-") // replace spaces/underscores with hyphens
       .replace(/^-+|-+$/g, ""); // trim leading/trailing hyphens
+
+    // Reject titles that produce an empty slug (e.g., only non-ASCII characters)
+    if (!this.slug) {
+      throw new Error(
+        "Title must contain at least one alphanumeric character to generate a valid slug"
+      );
+    }
   }
 
   // Validate that all required string fields are present and non-empty

@@ -32,7 +32,14 @@ bookingSchema.index({ eventId: 1 });
 
 bookingSchema.pre("save" as const, async function (this: IBooking, _opts: SaveOptions) {
   // Validate email format
-  const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+  if (this.email.length > 254) {
+    throw new Error("Email must be 254 characters or fewer");
+  }
+
+  // Linear-time email validation (no nested quantifiers to prevent ReDoS).
+  // Accepts plus-addressed aliases (alex+events@example.com) and
+  // domain suffixes longer than 3 characters (user@example.technology).
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(this.email)) {
     throw new Error("Invalid email format");
   }
