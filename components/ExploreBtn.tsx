@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import posthog from "posthog-js";
 
 const ExploreBtn = () => {
@@ -14,7 +15,7 @@ const ExploreBtn = () => {
         }}
       >
         <a href="#events"> Explore Events </a>
-        <img
+        <Image
           src="/icons/arrow-down.svg"
           alt="arrow-down"
           width={24}

@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document, Model, Types, SaveOptions } from "mongoose";
+import mongoose, { Schema, Document, Model, Types } from "mongoose";
 import { Event } from "./event.model";
 
 export interface IBooking extends Document {
@@ -8,7 +8,7 @@ export interface IBooking extends Document {
   updatedAt: Date;
 }
 
-export interface IBookingModel extends Model<IBooking> {}
+export type IBookingModel = Model<IBooking>;
 
 const bookingSchema = new Schema<IBooking, IBookingModel>(
   {
@@ -30,7 +30,7 @@ const bookingSchema = new Schema<IBooking, IBookingModel>(
 // Index on eventId for faster lookup of bookings per event
 bookingSchema.index({ eventId: 1 });
 
-bookingSchema.pre("save" as const, async function (this: IBooking, _opts: SaveOptions) {
+bookingSchema.pre("save" as const, async function (this: IBooking) {
   // Validate email format
   if (this.email.length > 254) {
     throw new Error("Email must be 254 characters or fewer");

@@ -27,7 +27,7 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
         })
       }
     >
-      <img
+      <Image
         src={image}
         alt={title}
         width={410}
@@ -35,18 +35,18 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
         className="poster"
       />
       <div className="flex flex-row gap-2">
-        <img src="/icons/pin.svg" alt="location" width={14} height={14}></img>
+        <Image src="/icons/pin.svg" alt="location" width={14} height={14} />
         <p>{location}</p>
       </div>
 
       <p className="title">{title}</p>
 
       <div className="datetime">
-        <img src="/icons/calendar.svg" alt="date" width={14} height={14}></img>
+        <Image src="/icons/calendar.svg" alt="date" width={14} height={14} />
         <p>{date}</p>
       </div>
       <div>
-        <img src="/icons/clock.svg" alt="time" width={14} height={14}></img>
+        <Image src="/icons/clock.svg" alt="time" width={14} height={14} />
         <p>{time}</p>
       </div>
     </Link>

@@ -16,7 +16,6 @@ interface MongooseCache {
  * when accessing `global.mongoose`.
  */
 declare global {
-  // eslint-disable-next-line no-var
   var mongoose: MongooseCache | undefined;
 }
 
