@@ -1,8 +1,8 @@
 import ExploreBtn from "@/components/ExploreBtn";
-import Navbar from "@/components/Navbar";
 import EventCard from "@/components/EventCard";
+import { IEvent } from "@/database";
 // import { title } from "process";
-import { events } from "@/lib/constants";
+// import { events } from "@/lib/constants";
 
 // const events = [
 //   {
@@ -15,7 +15,20 @@ import { events } from "@/lib/constants";
 //   },
 // { image: "/images/event2.png", title: "Event 2" },
 
-const page = () => {
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
+const page = async () => {
+  "use cache";
+  if (!BASE_URL?.trim()) {
+    throw new Error("NEXT_PUBLIC_BASE_URL is not set");
+  }
+  const response = await fetch(`${BASE_URL}/api/events`);
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch events: ${response.status} ${response.statusText}`,
+    );
+  }
+  const { events } = await response.json();
   return (
     <section>
       <h1 className="text-center">The Hub for Every Dev </h1>
@@ -26,11 +39,13 @@ const page = () => {
         <h3>Featured Events</h3>
 
         <ul className="events ">
-          {events.map((event) => (
-            <li className="list-none" key={event.title}>
-              <EventCard {...event} />
-            </li>
-          ))}
+          {events &&
+            events.length > 0 &&
+            events.map((event: IEvent) => (
+              <li className="list-none" key={event.title}>
+                <EventCard {...event} />
+              </li>
+            ))}
         </ul>
       </div>
     </section>

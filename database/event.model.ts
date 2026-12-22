@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document, Model, SaveOptions } from "mongoose";
+import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface IEvent extends Document {
   title: string;
@@ -19,7 +19,7 @@ export interface IEvent extends Document {
   updatedAt: Date;
 }
 
-export interface IEventModel extends Model<IEvent> {}
+export type IEventModel = Model<IEvent>;
 
 const eventSchema = new Schema<IEvent, IEventModel>(
   {
@@ -41,10 +41,8 @@ const eventSchema = new Schema<IEvent, IEventModel>(
   { timestamps: true }
 );
 
-// Unique index on slug to prevent duplicate event URLs
-eventSchema.index({ slug: 1 }, { unique: true });
-
-eventSchema.pre("save" as const, async function (this: IEvent, _opts: SaveOptions) {
+// Unique index on slug is already defined in the schema (slug: { unique: true })
+eventSchema.pre("save" as const, async function (this: IEvent) {
   // Generate a URL-friendly slug from the title.
   // Only regenerate when the title changes or the slug is missing.
   if (this.isModified("title") || !this.slug) {
