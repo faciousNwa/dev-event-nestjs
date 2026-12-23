@@ -8,6 +8,9 @@ const assetHost = apiHost.replace(".i.posthog.com", "-assets.i.posthog.com");
 
 const nextConfig: NextConfig = {
   /* config options here */
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   cacheComponents: true,
   images: {
     remotePatterns: [

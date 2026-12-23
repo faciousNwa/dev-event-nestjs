@@ -6,7 +6,7 @@ const token = rawToken?.trim()
 
 if (token) {
   posthog.init(token, {
-    api_host: "/ingest",
+    api_host: "https://us.i.posthog.com",
     ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST?.includes("eu.") ? "https://eu.posthog.com" : "https://us.posthog.com", // The PostHog app for your region
     // Include the defaults option as required by PostHog
     defaults: "2026-08-30",

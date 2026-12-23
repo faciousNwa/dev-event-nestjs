@@ -93,6 +93,7 @@ const EventDetailsContent = async ({
     audience,
     tags,
     organizer,
+    _id,
   } = data.event;
 
   const bookings = 10;
@@ -158,7 +159,7 @@ const EventDetailsContent = async ({
               <p className="text-sm"> Be the first to book your spot </p>
             )}
 
-            <BookEvent />
+            <BookEvent eventId={_id} slug={slug} />
           </div>
         </aside>
       </div>
